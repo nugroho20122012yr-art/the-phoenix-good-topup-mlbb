@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE PHOENIX GOOD TOP-UP - Gold & Luxury</title>
+    
+    <style>
+        /* --- Palet Warna Mewah & Phoenix --- */
+        :root {
+            --color-dark-bg: #1A1A1A; 
+            --color-card-bg: #2C2C2C; 
+            --color-gold: #FFD700;    
+            --color-accent-gold: #C0A000; 
+            --color-text-light: #EAEAEA; 
+            --color-fire: #FF4500;    
+            
+            /* Warna untuk Background Body Emas */
+            --color-bg-light: #FFF8E1; 
+            --color-bg-mid: #FFECB3;
+            --color-bg-dark: #FFC107;
+        }
+
+        /* --- KEYFRAMES (Animasi Bersinar) --- */
+        @keyframes shine {
+            0%, 100% { box-shadow: 0 0 5px var(--color-gold), 0 0 10px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 15px var(--color-gold), 0 0 30px var(--color-fire); }
+        }
+        
+        /* Keyframes untuk Background Emas */
+        @keyframes gold-shine {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- BODY & BACKGROUND (Emas Bersinar) --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--color-text-light); 
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            
+            background: linear-gradient(-45deg, var(--color-bg-light), var(--color-bg-mid), var(--color-bg-dark), var(--color-bg-mid));
+            background-size: 400% 400%; 
+            animation: gold-shine 10s ease infinite; 
+        }
+
+        /* --- HEADER & JUDUL --- */
+        header {
+            background: rgba(0, 0, 0, 0.8); 
+            border-bottom: 5px solid var(--color-gold); 
+            border-image: linear-gradient(to right, transparent, var(--color-gold), transparent) 1;
+            padding: 40px 0 30px 0;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 3.2em; 
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--color-gold);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.8), 0 0 5px var(--color-fire); 
+            font-weight: 900;
+        }
+        
+        header p {
+            color: var(--color-text-light);
+            font-weight: 300;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        .container {
+            max-width: 800px; 
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- SECTION BACKGROUND --- */
+        section {
+            background-color: var(--color-card-bg); 
+            padding: 30px 20px;
+            border-radius: 8px; 
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.7); 
+            margin-bottom: 25px;
+            color: var(--color-text-light); 
+            border: 1px solid var(--color-accent-gold); 
+        }
+        
+        section h2 {
+            color: var(--color-gold);
+            border-bottom: 3px solid var(--color-fire); 
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        /* --- PRODUK GRID (Dikecilkan Sedikit) --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+            gap: 15px; 
+            margin-top: 20px;
+        }
+
+        .card {
+            border: 1px solid #444;
+            padding: 15px; 
+            border-radius: 10px;
+            background-color: #333333; 
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+        }
+        
+        .card.selected {
+             border: 3px solid var(--color-gold); 
+             box-shadow: 0 0 25px rgba(255, 215, 0, 0.9); 
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+            border-color: var(--color-accent-gold);
+        }
+
+        .card h3 {
+            color: var(--color-gold);
+            margin-top: 0;
+            font-size: 1.4em; 
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+        
+        /* --- LOGO DIAMOND PADA PRODUK (Custom Logic) --- */
+        .diamond-display {
+            display: flex; 
+            flex-direction: column; 
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            min-height: 80px; 
+        }
+        
+        .diamond-icon {
+            width: 35px; 
+            height: 35px;
+            margin-bottom: 5px;
+            /* Placeholder untuk SVG/Font Icon Diamond (Emas) */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+<path fill="%23FFD700" d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-16.7 2.4-28.8 16.6-28.8 33.3s12.1 30.9 28.8 33.3l110.7 16.2 47.9 109.1c3.5 8 12.2 11.2 20.3 8.3c.5-.2 1-.5 1.5-.7l95.7-42.5c4.7-2.1 11.9-2.1 16.7 0l95.7 42.5c.5.2 1 .5 1.5 .7c8.1 2.9 14.8-.3 18.3-8.3l47.9-109.1 110.7-16.2c16.7-2.4 28.8-16.6 28.8-33.3s-12.1-30.9-28.8-33.3L381.2 150.3 316.9 18z"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            display: inline-block; 
+            vertical-align: middle;
+        }
+
+        .diamond-text {
+            font-size: 1.4em; 
+            font-weight: 900;
+            color: var(--color-gold);
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+        }
+
+        .promo-note {
+            font-size: 0.8em; 
+            color: #A0FFA0; 
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .price {
+            font-size: 1.2em; 
+            font-weight: 900;
+            color: var(--color-fire); 
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* --- INPUTS & NOTES --- */
+        input[type="number"] {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid var(--color-accent-gold);
+            border-radius: 6px;
+            box-sizing: border-box;
+            background-color: #444444;
+            color: var(--color-text-light);
+            font-size: 1em;
+        }
+
+        .note {
+            color: var(--color-text-light);
+            font-style: italic;
+            border: 3px dashed var(--color-gold);
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #00000080; 
+        }
+        
+        /* --- TOMBOL UMUM (Semua Tombol Aktif) --- */
+        button:not(:disabled) {
+            background: linear-gradient(90deg, #FFD700, #DAA520); 
+            color: #111;
+            font-weight: 900;
+            font-size: 1.3em; 
+            margin-top: 25px;
+            border: 2px solid white;
+            padding: 18px 35px; 
+            border-radius: 8px; 
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--color-gold);
+            animation: shine 2s infinite alternate; 
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.1s;
+        }
+        
+        button:not(:disabled):hover {
+            background: linear-gradient(90deg, #DAA520, #FFD700);
+            transform: scale(1.05);
+            animation: none; 
+            box-shadow: 0 0 35px var(--color-gold);
+        }
+
+        /* --- EFEK TOMBOL DITEKAN (Active State) --- */
+        button:not(:disabled):active {
+            background: linear-gradient(90deg, #B8860B, #FFD700); 
+            transform: scale(0.98);
+            box-shadow: 0 0 10px #000;
+        }
+
+        /* --- TOMBOL NON-AKTIF (Disabled) --- */
+        button:disabled {
+            background-color: #666;
+            color: #AAA;
+            border: none;
+            cursor: not-allowed;
+            box-shadow: none;
+            font-weight: 700;
+            padding: 18px 35px; 
+            margin-top: 25px;
+            transition: background-color 0.3s;
+            border-radius: 8px;
+        }
+
+        /* Penyesuaian Tombol Produk/QRIS (yang ada di dalam grid) */
+        .card button {
+             font-size: 1em; 
+             padding: 10px 20px;
+             margin-top: 15px;
+             animation: none; 
+             box-shadow: 0 0 5px var(--color-gold);
+             border-radius: 5px; 
+        }
+        
+        .card button:hover {
+            transform: scale(1.0);
+            box-shadow: 0 0 10px var(--color-gold);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>THE PHOENIX GOOD TOP-UP</h1>
+        <p>Layanan Premium Top-up Mobile Legends Harga Super Murah!</p>
+    </header>
+
+    <main class="container">
+        
+        <section id="input-id">
+            <h2>Langkah 1: Masukkan ID Akun Anda</h2>
+            <form id="id-input-form">
+                <label for="user-id">ID Akun/User Name (Harus 10 Digit Angka):</label>
+                <input type="number" id="user-id" name="user-id" min="0" oninput="if(this.value.length > 10) this.value = this.value.slice(0, 10); checkIdInput();" placeholder="Masukkan 10 digit ID Akun (Contoh: 1234567890)" required>
+                
+                <label for="server-id">ID Server (Harus 5 Digit Angka):</label>
+                <input type="number" id="server-id" name="server-id" min="0" oninput="if(this.value.length > 5) this.value = this.value.slice(0, 5); checkIdInput();" placeholder="Masukkan 5 digit ID Server (Contoh: 12345)" required>
+                
+                <p class="note">✅ Tombol "Lanjut" akan aktif hanya jika **ID Akun tepat 10 digit** dan **ID Server tepat 5 digit**.</p>
+                <button type="button" id="btn-lanjut-produk" disabled>Lanjut Pilih Produk</button>
+            </form>
+        </section>
+        
+        <section id="produk" style="display: none;">
+            <h2>Langkah 2: Pilih Produk Spesial 🔥</h2>
+            <div class="product-grid">
+                
+                <div class="card product-card" data-diamond="20" data-price="2005" data-desc="18 Diamond + 2 Bonus DM" data-pkgname="Paket 1"> 
+                    <h3>Paket 1</h3>
+                    <div class="diamond-display">
+                        <span class="diamond-icon"></span><span class="diamond-text">10+</span>
+                    </div>
+                    <p class="promo-note">18 Diamond + 2 Bonus DM</p>
+                    <p class="price">Harga: Rp2.005,-</p>
+                    <button onclick="pilihProduk(this)">Pilih</button>
+                </div>
+
+                <div class="card product-card" data-diamond="35" data-price="5050" data-desc="22 Diamond + 13 Bonus DM" data-pkgname="Paket 2"> 
+                    <h3>Paket 2</h3>
+                    <div class="diamond-display">
+                        <span class="diamond-icon"></span><span class="diamond-text">10+</span>
+                    </div>
+                    <p class="promo-note">22 Diamond + 13 Bonus DM</p>
+                    <p class="price">Harga: Rp5.050,-</p>
+                    <button onclick="pilihProduk(this)">Pilih</button>
+                </div>
+
+                <div class="card product-card" data-diamond="10" data-price="505" data-desc="8 Diamond + 2 Bonus DM" data-pkgname="Paket Murah"> 
+                    <h3>Paket Murah</h3>
+                    <div class="diamond-display">
+                        <span class="diamond-icon"></span><span class="diamond-text">10+</span>
+                    </div>
+                    <p class="promo-note">8 Diamond + 2 Bonus DM</p>
+                    <p class="price">Harga: Rp505,-</p>
+                    <button onclick="pilihProduk(this)">Pilih</button>
+                </div>
+
+                <div class="card product-card" data-diamond="50" data-price="6008" data-desc="40 Diamond + 10 Bonus DM" data-pkgname="Paket 4"> 
+                    <h3>Paket 4</h3>
+                    <div class="diamond-display">
+                        <span class="diamond-icon"></span><span class="diamond-text">10+</span>
+                    </div>
+                    <p class="promo-note">40 Diamond + 10 Bonus DM</p>
+                    <p class="price">Harga: Rp6.008,-</p>
+                    <button onclick="pilihProduk(this)">Pilih</button>
+                </div>
+
+                <div class="card product-card" data-diamond="10" data-price="100" data-desc="5 Diamond + 5 Bonus DM" data-pkgname="Paket Paling Murah"> 
+                    <h3>Paket Paling Murah</h3>
+                    <div class="diamond-display">
+                        <span class="diamond-icon"></span><span class="diamond-text">10+</span>
+                    </div>
+                    <p class="promo-note">5 Diamond + 5 Bonus DM (Beli 2x/Minggu)</p>
+                    <p class="price">Harga: Rp100,-</p>
+                    <button onclick="pilihProduk(this)">Pilih</button>
+                </div>
+
+            </div>
+            
+            <p id="selected-info" style="font-weight: bold; margin-top: 20px;">Produk Dipilih: Belum ada.</p>
+            <button type="button" id="btn-lanjut-bayar" disabled>Lanjutkan ke Pemilihan Pembayaran</button>
+        </section>
+
+        <section id="pembayaran-pilih" style="display: none;">
+            <h2>Langkah 3: Pilih Metode Pembayaran</h2>
+            <div class="product-grid">
+                
+                <div class="card payment-card" data-qris-method="GoPay" data-qris-link-code="GOPAY"> 
+                    <h3>GoPay QRIS</h3>
+                    <p>Pembayaran via GoPay/Uang Elektronik</p>
+                    <p class="promo-note">QRIS GoPay (Link 1)</p>
+                    <button class="select-qris-btn" onclick="pilihQris(this, 'GoPay')">Pilih GoPay</button>
+                </div>
+
+                <div class="card payment-card" data-qris-method="DANA" data-qris-link-code="DANA"> 
+                    <h3>DANA QRIS</h3>
+                    <p>Pembayaran via DANA/Uang Elektronik</p>
+                    <p class="promo-note">QRIS DANA (Link 2)</p>
+                    <button class="select-qris-btn" onclick="pilihQris(this, 'DANA')">Pilih DANA</button>
+                </div>
+            </div>
+            
+            <p id="selected-qris-info" style="font-weight: bold; margin-top: 20px;">Metode Dipilih: Belum ada.</p>
+            <button type="button" id="btn-lanjut-konfirmasi" disabled>Lanjutkan ke Konfirmasi Pesanan</button>
+        </section>
+
+        <section id="konfirmasi-wa" style="display: none;">
+            <h2>Langkah 4: Konfirmasi & Bayar</h2>
+            <p style="font-weight: bold;">Ringkasan Pesanan:</p>
+            <p>
+                <span id="final-diamond"></span> Diamond (Deskripsi: <span id="final-package-desc"></span>)<br> 
+                Total Bayar: <span id="final-price"></span><br>
+                Metode Bayar: <span id="final-qris-method" style="color: var(--color-gold); font-weight: 700;"></span>
+            </p>
+            
+            <p class="note">
+                PENTING! Klik tombol WhatsApp di bawah. Anda akan menerima link QRIS (**sesuai pilihan**) dan instruksi pembayaran di sana.
+            </p>
+            
+            <button id="btn-whatsapp-bayar" class="whatsapp-btn">Kirim Detail Pesanan & QRIS via WhatsApp</button>
+            
+            <ol style="text-align: left; margin-top: 20px; color: var(--color-text-light);">
+                <li>Bayar: Scan QRIS (<span id="step-qris-method"></span> - link akan muncul di WA) dan bayar sesuai nominal <span id="step-price-1"></span> menggunakan aplikasi Anda.</li>
+                <li>Konfirmasi: Balas pesan WhatsApp tersebut dengan bukti transfer Anda.</li>
+                <li>Top-Up: Diamond akan diproses setelah verifikasi manual.</li>
+            </ol>
+        </section>
+    </main>
+    
+    <script>
+        let selectedDiamond = 0;
+        let selectedPrice = 0;
+        let selectedDesc = '';
+        let selectedPackageName = '';
+        let userIdValue = '';
+        let serverIdValue = '';
+        let selectedQrisLink = '';
+        let selectedQrisMethod = '';
+
+        // NOMOR WA DIPERBARUI
+        const WHATSAPP_NUMBER = '6281522851050'; 
+        
+        // DUA LINK QRIS BARU
+        const QRIS_GOPAY_LINK = 'https://i.postimg.cc/yY66Tdb0/Screenshot-20251105-123219-Go-Pay.jpg'; 
+        const QRIS_DANA_LINK = 'https://i.postimg.cc/7PFTVpV4/IMG-20251105-WA0004.jpg'; 
+
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID').format(number);
+        }
+
+        // --- VALIDASI ID AKUN/SERVER (Langkah 1) ---
+        const userIdInput = document.getElementById('user-id');
+        const serverIdInput = document.getElementById('server-id');
+        const btnLanjutProduk = document.getElementById('btn-lanjut-produk');
+
+        function checkIdInput() {
+            // Validasi Ketat: Cek panjang harus SAMA DENGAN dan harus angka
+            const userIdValid = userIdInput.value.trim().length === 10 && /^\d+$/.test(userIdInput.value.trim());
+            const serverIdValid = serverIdInput.value.trim().length === 5 && /^\d+$/.test(serverIdInput.value.trim());
+            
+            btnLanjutProduk.disabled = !(userIdValid && serverIdValid);
+        }
+
+        // Event listener untuk memastikan tombol aktif secara real-time
+        userIdInput.addEventListener('input', checkIdInput);
+        serverIdInput.addEventListener('input', checkIdInput);
+
+        // Pastikan cek dilakukan saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', checkIdInput); 
+
+        btnLanjutProduk.addEventListener('click', function() {
+            // Pastikan validasi dilakukan lagi sebelum pindah step
+            checkIdInput(); 
+            if (btnLanjutProduk.disabled) {
+                alert("Mohon masukkan ID Akun (tepat 10 digit) dan ID Server (tepat 5 digit) dengan benar.");
+                return;
+            }
+
+            userIdValue = userIdInput.value.trim();
+            serverIdValue = serverIdInput.value.trim();
+            document.getElementById('input-id').style.display = 'none';
+            document.getElementById('produk').style.display = 'block';
+        });
+
+        // --- PILIH PRODUK (Langkah 2) ---
+        function pilihProduk(button) {
+            // Hapus kelas 'selected' dari semua kartu produk
+            document.querySelectorAll('.product-card').forEach(card => card.classList.remove('selected'));
+            
+            const card = button.closest('.card');
+            card.classList.add('selected'); // Tandai kartu yang dipilih
+            
+            selectedDiamond = card.getAttribute('data-diamond');
+            selectedPrice = card.getAttribute('data-price'); 
+            selectedDesc = card.getAttribute('data-desc');
+            selectedPackageName = card.getAttribute('data-pkgname');
+            
+            const formattedPrice = formatRupiah(selectedPrice);
+            
+            // Tampilan Bersih (Tidak ada tanda bintang)
+            document.getElementById('selected-info').innerHTML = 
+                `Produk Dipilih: ${selectedDiamond} Diamond (${selectedPackageName}) seharga Rp${formattedPrice},- .`;
+
+            document.getElementById('btn-lanjut-bayar').disabled = false;
+        }
+        
+        // --- LANJUT KE PILIH PEMBAYARAN ---
+        document.getElementById('btn-lanjut-bayar').addEventListener('click', function() {
+            if (selectedDiamond > 0) {
+                document.getElementById('produk').style.display = 'none';
+                document.getElementById('pembayaran-pilih').style.display = 'block';
+            } else {
+                alert("Mohon pilih salah satu produk.");
+            }
+        });
+
+        // --- PILIH QRIS (Langkah 3) ---
+        function pilihQris(button, method) {
+            // Hapus kelas 'selected' dari semua kartu pembayaran
+            document.querySelectorAll('.payment-card').forEach(card => card.classList.remove('selected'));
+            
+            const card = button.closest('.card');
+            card.classList.add('selected'); // Tandai kartu yang dipilih
+
+            selectedQrisMethod = method;
+            
+            if (method === 'GoPay') {
+                selectedQrisLink = QRIS_GOPAY_LINK;
+            } else if (method === 'DANA') {
+                selectedQrisLink = QRIS_DANA_LINK;
+            }
+
+            // Tampilan Bersih (Tidak ada tanda bintang)
+            document.getElementById('selected-qris-info').innerHTML = 
+                `Metode Dipilih: ${method} QRIS. Siap Konfirmasi!`;
+
+            document.getElementById('btn-lanjut-konfirmasi').disabled = false;
+        }
+
+        // --- LANJUT KE KONFIRMASI (Langkah 4) ---
+        document.getElementById('btn-lanjut-konfirmasi').addEventListener('click', function() {
+            if (selectedQrisMethod) {
+                document.getElementById('pembayaran-pilih').style.display = 'none';
+                document.getElementById('konfirmasi-wa').style.display = 'block';
+
+                const formattedPrice = formatRupiah(selectedPrice);
+
+                document.getElementById('final-diamond').textContent = selectedDiamond;
+                document.getElementById('final-package-desc').textContent = selectedDesc;
+                document.getElementById('final-price').textContent = `Rp${formattedPrice},-`;
+                document.getElementById('final-qris-method').textContent = selectedQrisMethod;
+                document.getElementById('step-price-1').textContent = `Rp${formattedPrice},-`;
+                document.getElementById('step-qris-method').textContent = selectedQrisMethod;
+                
+                document.getElementById('btn-whatsapp-bayar').onclick = function() {
+                    kirimKonfirmasiViaWhatsApp(userIdValue, serverIdValue, selectedDiamond, formattedPrice, selectedDesc, selectedPackageName, selectedQrisLink, selectedQrisMethod);
+                };
+                
+            } else {
+                alert("Mohon pilih metode pembayaran.");
+            }
+        });
+        
+        // --- KONFIRMASI VIA WHATSAPP (DIKEMBALIKAN KE FORMAT SEBELUMNYA) ---
+        function kirimKonfirmasiViaWhatsApp(userId, serverId, diamond, price, desc, pkgName, qrisLink, qrisMethod) {
+            
+            // Menggunakan format tebal bintang pada setiap detail (sesuai permintaan user)
+            const message = `Halo PHOENIX GOOD TOP-UP, saya ingin melakukan pembayaran Top-up:\n\n*Paket:* ${pkgName} (${diamond} DM)\n*Deskripsi:* ${desc}\n*Harga:* Rp${price},-\n*Metode Bayar:* ${qrisMethod} QRIS\n\n*ID Akun:* ${userId}(${serverId})\n\n\n*Langkah Pembayaran:*\n1. Scan QRIS ${qrisMethod} di link ini (KLIK UNTUK MELIHAT QRIS): ${qrisLink}\n2. Bayar sebesar Rp${price},- (*PASTIKAN NOMINAL SAMA*).\n3. Balas pesan ini dengan bukti transfer Anda.\n\nMohon segera diproses. Terima kasih!`;
+            
+            const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappURL, '_blank');
+
+            alert(`Anda telah diarahkan ke WhatsApp. Segera kirim pesan tersebut untuk memproses pembayaran via ${qrisMethod}!`);
+            
+            // Reset state
+            setTimeout(() => {
+                document.getElementById('konfirmasi-wa').style.display = 'none';
+                document.getElementById('input-id').style.display = 'block';
+                document.getElementById('id-input-form').reset();
+                selectedDiamond = 0;
+                selectedPrice = 0;
+                selectedQrisLink = '';
+                selectedQrisMethod = '';
+                document.getElementById('btn-lanjut-produk').disabled = true;
+                document.getElementById('selected-info').innerHTML = `Produk Dipilih: Belum ada.`;
+                document.getElementById('produk').style.display = 'none'; 
+                document.getElementById('pembayaran-pilih').style.display = 'none';
+                document.querySelectorAll('.card').forEach(card => card.classList.remove('selected'));
+            }, 500);
+        }
+    </script>
+</body>
+</html>
